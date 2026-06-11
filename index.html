@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr Singhal Ultrasound Lab — Trusted Diagnostic Care, New Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #0077B6;
+    --sky: #CAF0F8;
+    --teal: #00B4D8;
+    --white: #FFFFFF;
+    --grey: #F8F9FA;
+    --dark: #1F2937;
+    --mid: #6B7280;
+    --light-border: #E5E7EB;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 70px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,119,182,0.08);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(0,119,182,0.08); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .nav-logo-text strong { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--dark); }
+  .nav-logo-text span { font-size: 11px; color: var(--mid); font-weight: 400; letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13.5px; font-weight: 500; color: var(--dark); text-decoration: none; transition: color 0.2s; letter-spacing: 0.01em; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: white; border: none; cursor: pointer;
+    padding: 9px 22px; border-radius: 50px; font-size: 13.5px; font-weight: 500;
+    font-family: 'Inter', sans-serif; transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: #005f92; transform: translateY(-1px); }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; position: relative; display: flex; align-items: center;
+    overflow: hidden; padding-top: 70px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg, #e0f4fd 0%, #f0faff 40%, #dff2fb 70%, #caeef8 100%);
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,180,216,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,119,182,0.08) 0%, transparent 70%);
+  }
+  /* Medical SVG pattern overlay */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230077b6' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    position: relative; z-index: 1; display: flex; align-items: center;
+    width: 100%; max-width: 1200px; margin: 0 auto; padding: 80px 5%;
+    gap: 60px;
+  }
+  .hero-content { flex: 1; max-width: 580px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,119,182,0.08); border: 1px solid rgba(0,119,182,0.15);
+    border-radius: 50px; padding: 6px 14px; margin-bottom: 24px;
+    font-size: 12.5px; font-weight: 500; color: var(--blue); letter-spacing: 0.04em;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+  .hero-h1 {
+    font-size: clamp(36px, 5vw, 58px); line-height: 1.13; font-weight: 600;
+    color: var(--dark); margin-bottom: 20px; letter-spacing: -0.01em;
+    opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+  }
+  .hero-h1 em { font-style: normal; color: var(--blue); }
+  .hero-sub {
+    font-size: 17px; line-height: 1.7; color: var(--mid); font-weight: 400;
+    max-width: 480px; margin-bottom: 36px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue); color: white; text-decoration: none;
+    padding: 14px 28px; border-radius: 50px; font-size: 14.5px; font-weight: 500;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,119,182,0.25);
+  }
+  .btn-primary:hover { background: #005f92; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,119,182,0.3); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; color: var(--dark); text-decoration: none;
+    padding: 14px 28px; border-radius: 50px; font-size: 14.5px; font-weight: 500;
+    border: 1.5px solid var(--light-border);
+    transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 44px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat strong { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--dark); font-weight: 700; }
+  .hero-stat span { font-size: 12.5px; color: var(--mid); font-weight: 400; margin-top: 2px; }
+  .hero-visual {
+    flex: 0 0 420px; position: relative;
+    opacity: 0; animation: fadeIn 1s 0.5s forwards;
+  }
+  .hero-card {
+    background: white; border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,119,182,0.12), 0 4px 16px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+  .hero-card-header {
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    padding: 28px 28px 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-card-icon { width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  .hero-card-icon svg { width: 24px; height: 24px; fill: white; }
+  .hero-card-title { color: white; }
+  .hero-card-title h3 { font-size: 17px; font-weight: 600; }
+  .hero-card-title p { font-size: 12.5px; opacity: 0.85; margin-top: 2px; }
+  .hero-card-body { padding: 24px 28px; }
+  .scan-visual {
+    background: #f0faff; border-radius: 14px; padding: 20px;
+    margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .scan-line {
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    animation: scanMove 2s linear infinite;
+  }
+  @keyframes scanMove { 0% { top: 0; opacity: 1; } 80% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+  .scan-wave {
+    display: flex; align-items: flex-end; gap: 2px; height: 60px; justify-content: center;
+  }
+  .scan-wave span {
+    display: block; width: 4px; border-radius: 2px;
+    background: linear-gradient(to top, var(--blue), var(--teal));
+    animation: waveAnim 1.2s ease-in-out infinite alternate;
+  }
+  .scan-wave span:nth-child(1) { height: 20px; animation-delay: 0s; }
+  .scan-wave span:nth-child(2) { height: 35px; animation-delay: 0.1s; }
+  .scan-wave span:nth-child(3) { height: 50px; animation-delay: 0.2s; }
+  .scan-wave span:nth-child(4) { height: 40px; animation-delay: 0.3s; }
+  .scan-wave span:nth-child(5) { height: 55px; animation-delay: 0.4s; }
+  .scan-wave span:nth-child(6) { height: 45px; animation-delay: 0.5s; }
+  .scan-wave span:nth-child(7) { height: 30px; animation-delay: 0.6s; }
+  .scan-wave span:nth-child(8) { height: 48px; animation-delay: 0.7s; }
+  .scan-wave span:nth-child(9) { height: 38px; animation-delay: 0.8s; }
+  .scan-wave span:nth-child(10) { height: 25px; animation-delay: 0.9s; }
+  .scan-wave span:nth-child(11) { height: 42px; animation-delay: 1.0s; }
+  .scan-wave span:nth-child(12) { height: 18px; animation-delay: 1.1s; }
+  @keyframes waveAnim { from { transform: scaleY(0.4); } to { transform: scaleY(1); } }
+  .scan-label { text-align: center; margin-top: 10px; font-size: 11.5px; color: var(--teal); font-weight: 500; letter-spacing: 0.04em; }
+  .hero-card-info { display: flex; justify-content: space-between; }
+  .info-chip {
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--grey); border-radius: 12px; padding: 10px 14px;
+  }
+  .info-chip span:first-child { font-size: 17px; font-weight: 600; color: var(--blue); font-family: 'Playfair Display', serif; }
+  .info-chip span:last-child { font-size: 11px; color: var(--mid); margin-top: 2px; }
+  .hero-float-1, .hero-float-2 {
+    position: absolute; background: white; border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1); padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; white-space: nowrap;
+  }
+  .hero-float-1 { bottom: -16px; left: -20px; animation: floatA 3s ease-in-out infinite alternate; }
+  .hero-float-2 { top: -16px; right: -16px; animation: floatB 3s 1s ease-in-out infinite alternate; }
+  @keyframes floatA { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+  @keyframes floatB { from { transform: translateY(0); } to { transform: translateY(6px); } }
+  .float-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .float-icon-green { background: #d1fae5; }
+  .float-icon-blue { background: var(--sky); }
+  .float-icon svg { width: 16px; height: 16px; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+  .section-title { font-size: clamp(28px, 3.5vw, 44px); font-weight: 600; color: var(--dark); line-height: 1.2; margin-bottom: 16px; }
+  .section-sub { font-size: 16.5px; color: var(--mid); line-height: 1.7; max-width: 520px; }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--grey); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-visual-wrap { position: relative; }
+  .about-visual {
+    border-radius: 24px; overflow: hidden;
+    background: linear-gradient(135deg, #caf0f8 0%, #90e0ef 50%, #0077b6 100%);
+    aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  /* Medical cross illustration */
+  .about-medical-icon {
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+  .about-medical-icon svg { width: 60px; height: 60px; fill: white; }
+  .about-pulse-ring {
+    position: absolute; border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%; animation: pulseRing 2s ease-out infinite;
+  }
+  .about-pulse-ring:nth-child(1) { width: 160px; height: 160px; animation-delay: 0s; }
+  .about-pulse-ring:nth-child(2) { width: 220px; height: 220px; animation-delay: 0.6s; }
+  .about-pulse-ring:nth-child(3) { width: 280px; height: 280px; animation-delay: 1.2s; }
+  @keyframes pulseRing { 0% { opacity: 0.6; transform: scale(0.8); } 100% { opacity: 0; transform: scale(1.1); } }
+  .about-badge {
+    position: absolute; bottom: 24px; right: 24px;
+    background: white; border-radius: 16px; padding: 14px 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .about-badge-num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--blue); }
+  .about-badge-text { font-size: 12px; color: var(--mid); line-height: 1.3; }
+  .about-content .section-sub { max-width: 100%; }
+  .about-features { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px; background: white; border-radius: 14px;
+    border: 1px solid var(--light-border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .about-feature:hover { border-color: var(--sky); box-shadow: 0 4px 20px rgba(0,119,182,0.07); }
+  .about-feature-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .about-feature-icon svg { width: 18px; height: 18px; fill: var(--blue); }
+  .about-feature-text strong { font-size: 14.5px; font-weight: 600; color: var(--dark); }
+  .about-feature-text p { font-size: 13px; color: var(--mid); margin-top: 2px; }
+
+  /* ── SERVICES ── */
+  #services { background: white; }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 20px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card {
+    background: white; border-radius: 20px; padding: 32px;
+    border: 1.5px solid var(--light-border);
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .service-card:hover { border-color: var(--teal); box-shadow: 0 12px 40px rgba(0,180,216,0.1); transform: translateY(-4px); }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 16px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sky);
+  }
+  .service-icon svg { width: 26px; height: 26px; fill: var(--blue); }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 10px; color: var(--dark); }
+  .service-card p { font-size: 14px; color: var(--mid); line-height: 1.65; }
+  .service-tag { display: inline-block; margin-top: 16px; font-size: 12px; font-weight: 500; color: var(--teal); letter-spacing: 0.03em; }
+
+  /* ── WHY US ── */
+  #why { background: linear-gradient(135deg, #0065a0 0%, #0077B6 40%, #00B4D8 100%); }
+  #why .section-label { color: rgba(255,255,255,0.7); }
+  #why .section-title { color: white; }
+  #why .section-sub { color: rgba(255,255,255,0.75); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; }
+  .why-card {
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+    padding: 32px; text-align: center;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.18); transform: translateY(-5px); }
+  .why-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .why-icon svg { width: 28px; height: 28px; fill: white; }
+  .why-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: white; margin-bottom: 10px; }
+  .why-card p { font-size: 13.5px; color: rgba(255,255,255,0.75); line-height: 1.65; }
+
+  /* ── PATIENT JOURNEY ── */
+  #journey { background: var(--grey); }
+  .journey-steps { display: flex; align-items: flex-start; gap: 0; margin-top: 56px; overflow-x: auto; padding-bottom: 10px; }
+  .journey-step { flex: 1; min-width: 160px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+  .journey-step:not(:last-child)::after {
+    content: '';
+    position: absolute; top: 28px; left: 60%; right: -40%;
+    height: 2px; background: linear-gradient(90deg, var(--teal), var(--sky));
+    z-index: 0;
+  }
+  .journey-num {
+    width: 56px; height: 56px; border-radius: 50%; z-index: 1; position: relative;
+    background: white; border: 2.5px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--blue);
+    margin-bottom: 16px; box-shadow: 0 4px 16px rgba(0,180,216,0.15);
+    transition: background 0.25s, color 0.25s;
+  }
+  .journey-step:hover .journey-num { background: var(--blue); color: white; border-color: var(--blue); }
+  .journey-step h4 { font-family: 'Playfair Display', serif; font-size: 15.5px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .journey-step p { font-size: 12.5px; color: var(--mid); line-height: 1.5; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: white; }
+  .testi-wrapper { margin-top: 56px; overflow: hidden; }
+  .testi-track { display: flex; gap: 24px; animation: scrollTestimonials 30s linear infinite; width: max-content; }
+  .testi-track:hover { animation-play-state: paused; }
+  @keyframes scrollTestimonials { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .testi-card {
+    background: white; border-radius: 20px; padding: 28px 32px; min-width: 340px; max-width: 340px;
+    border: 1.5px solid var(--light-border); box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    transition: box-shadow 0.25s;
+  }
+  .testi-card:hover { box-shadow: 0 8px 32px rgba(0,119,182,0.1); }
+  .testi-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+  .testi-stars span { color: #FBB040; font-size: 15px; }
+  .testi-card p { font-size: 14.5px; color: var(--mid); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; }
+  .testi-author-info strong { font-size: 14px; font-weight: 600; color: var(--dark); }
+  .testi-author-info span { font-size: 12px; color: var(--mid); }
+
+  /* ── LOCATION ── */
+  #location { background: var(--grey); padding: 100px 5% 0; }
+  .location-inner { max-width: 1200px; margin: 0 auto; }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 56px; }
+  .location-details { display: flex; flex-direction: column; gap: 20px; }
+  .location-item { display: flex; align-items: flex-start; gap: 14px; }
+  .location-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .location-icon svg { width: 20px; height: 20px; fill: var(--blue); }
+  .location-item strong { font-size: 14px; font-weight: 600; color: var(--dark); }
+  .location-item p { font-size: 13.5px; color: var(--mid); margin-top: 2px; line-height: 1.5; }
+  .location-map { border-radius: 20px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+  .location-map iframe { display: block; width: 100%; height: 360px; border: none; }
+  .btn-directions {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+    background: var(--blue); color: white; text-decoration: none;
+    padding: 14px 28px; border-radius: 50px; font-size: 14.5px; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(0,119,182,0.25);
+  }
+  .btn-directions:hover { background: #005f92; transform: translateY(-2px); }
+
+  /* ── CONTACT ── */
+  #contact { background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-top: 56px; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 13px; font-weight: 500; color: var(--dark); }
+  .form-group input, .form-group textarea, .form-group select {
+    padding: 13px 16px; border-radius: 12px; border: 1.5px solid var(--light-border);
+    font-size: 14.5px; font-family: 'Inter', sans-serif; color: var(--dark);
+    background: var(--grey); outline: none; transition: border-color 0.2s, background 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--blue); background: white; }
+  .form-group textarea { min-height: 110px; }
+  .btn-submit {
+    background: var(--blue); color: white; border: none; cursor: pointer;
+    padding: 15px 32px; border-radius: 50px; font-size: 15px; font-weight: 500;
+    font-family: 'Inter', sans-serif; transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(0,119,182,0.25); margin-top: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-submit:hover { background: #005f92; transform: translateY(-2px); }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-info-card {
+    background: var(--grey); border-radius: 16px; padding: 24px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .contact-info-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--sky); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-info-icon svg { width: 20px; height: 20px; fill: var(--blue); }
+  .contact-info-text strong { font-size: 14px; font-weight: 600; color: var(--dark); }
+  .contact-info-text p, .contact-info-text a { font-size: 14px; color: var(--mid); margin-top: 2px; text-decoration: none; display: block; transition: color 0.2s; }
+  .contact-info-text a:hover { color: var(--blue); }
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
+    background: #25D366; color: white; text-decoration: none;
+    padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+  }
+  .whatsapp-btn:hover { background: #20ba5c; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.7);
+    padding: 60px 5% 32px;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .footer-brand p { font-size: 13.5px; line-height: 1.7; margin-top: 14px; max-width: 260px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+  .footer-social a { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s; }
+  .footer-social a:hover { background: var(--blue); }
+  .footer-social a svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.7); }
+  .footer-col h4 { font-family: 'Playfair Display', serif; font-size: 15.5px; color: white; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a { font-size: 13.5px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--teal); }
+  .footer-col p { font-size: 13.5px; line-height: 1.7; }
+  .footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 13px; }
+  .footer-bottom-links { display: flex; gap: 20px; }
+  .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-bottom-links a:hover { color: white; }
+
+  /* ── FLOATING WHATSAPP ── */
+  .float-whatsapp {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s; animation: fadeIn 1s 1.5s forwards; opacity: 0;
+  }
+  .float-whatsapp:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+  .float-whatsapp svg { width: 28px; height: 28px; fill: white; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+    .hero-inner { flex-direction: column; gap: 40px; padding: 40px 5%; }
+    .hero-visual { flex: none; width: 100%; max-width: 400px; margin: 0 auto; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .location-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .journey-steps { gap: 0; }
+    .journey-step { min-width: 130px; }
+    .journey-step:not(:last-child)::after { left: 70%; right: -30%; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 72px 5%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <strong>Dr Singhal Ultrasound Lab</strong>
+      <span>Diagnostic Centre · New Delhi</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book Appointment</a>
+  <div class="nav-hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><div class="hero-badge-dot"></div> Trusted Since 2005 · Raja Puri, New Delhi</div>
+      <h1 class="hero-h1">Trusted Ultrasound<br>&amp; <em>Diagnostic Care</em></h1>
+      <p class="hero-sub">Providing accurate diagnostics with modern technology, professional expertise, and compassionate patient care in the heart of New Delhi.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#contact">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h-2v-5H5v-2h5V5h2v5h5v2z"/></svg>
+          Book Appointment
+        </a>
+        <a class="btn-secondary" href="tel:+91-XXXXXXXXXX">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          Call Now
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>20+</strong><span>Years of Experience</span></div>
+        <div class="hero-stat"><strong>50k+</strong><span>Patients Served</span></div>
+        <div class="hero-stat"><strong>99%</strong><span>Report Accuracy</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-float-2">
+        <div class="float-icon float-icon-green">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="#10b981"/></svg>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#1F2937">Report Ready</div>
+          <div style="font-size:11px;color:#6B7280">Same Day Available</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+          </div>
+          <div class="hero-card-title">
+            <h3>Live Diagnostic Scan</h3>
+            <p>Ultrasound · Real-time Imaging</p>
+          </div>
+        </div>
+        <div class="hero-card-body">
+          <div class="scan-visual">
+            <div class="scan-line"></div>
+            <div class="scan-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="scan-label">ULTRASOUND IMAGING · ACTIVE</p>
+          </div>
+          <div class="hero-card-info">
+            <div class="info-chip"><span>HD</span><span>Quality</span></div>
+            <div class="info-chip"><span>3D</span><span>Imaging</span></div>
+            <div class="info-chip"><span>Fast</span><span>Reports</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-float-1">
+        <div class="float-icon float-icon-blue">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" fill="#0077B6"/></svg>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:#1F2937">ISO Certified</div>
+          <div style="font-size:11px;color:#6B7280">Quality Assured</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual-wrap reveal">
+        <div class="about-visual">
+          <div class="about-pulse-ring"></div>
+          <div class="about-pulse-ring"></div>
+          <div class="about-pulse-ring"></div>
+          <div class="about-medical-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          </div>
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">20+</div>
+          <div class="about-badge-text">Years of<br>Expert Care</div>
+        </div>
+      </div>
+      <div class="about-content reveal" style="transition-delay:0.15s">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Precision,<br>Care &amp; Trust</h2>
+        <p class="section-sub">Dr Singhal Ultrasound Lab provides reliable ultrasound and diagnostic services in New Delhi with a focus on accuracy, patient comfort, and professional care. We combine modern technology with decades of clinical expertise to deliver results you can trust.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+            <div class="about-feature-text"><strong>NABH-Aligned Standards</strong><p>Every scan follows rigorous quality protocols for diagnostic accuracy.</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+            <div class="about-feature-text"><strong>State-of-the-Art Equipment</strong><p>High-resolution ultrasound machines for the clearest diagnostic images.</p></div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+            <div class="about-feature-text"><strong>Patient-First Philosophy</strong><p>Your comfort, privacy, and peace of mind are our highest priorities.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="reveal">
+        <p class="section-label">What We Offer</p>
+        <h2 class="section-title">Our Services</h2>
+      </div>
+      <p class="section-sub reveal" style="transition-delay:0.1s">Comprehensive diagnostic services using advanced imaging technology for accurate, timely results.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg></div>
+        <h3>General Ultrasound</h3>
+        <p>Comprehensive diagnostic ultrasound for abdomen, pelvis, thyroid, and soft tissue evaluation with high-resolution imaging.</p>
+        <span class="service-tag">→ Learn more</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+        <h3>Pregnancy Scans</h3>
+        <p>Early pregnancy, anomaly scans, growth monitoring, and Doppler studies to ensure the health of mother and baby.</p>
+        <span class="service-tag">→ Learn more</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <h3>Abdominal Ultrasound</h3>
+        <p>Detailed imaging of liver, kidneys, pancreas, spleen, and gallbladder for accurate assessment of abdominal conditions.</p>
+        <span class="service-tag">→ Learn more</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.05s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h-2v-5H5v-2h5V5h2v5h5v2zm2-9H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></div>
+        <h3>Pelvic Ultrasound</h3>
+        <p>Evaluation of uterus, ovaries, and pelvic organs for women's reproductive health screening and diagnosis.</p>
+        <span class="service-tag">→ Learn more</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.15s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5S15.01 22 17.5 22s4.5-2.01 4.5-4.5S19.99 13 17.5 13zm0 7c-1.38 0-2.5-1.12-2.5-2.5S16.12 15 17.5 15s2.5 1.12 2.5 2.5S18.88 20 17.5 20zM3 21.5h8v-8H3v8zm2-6h4v4H5v-4z"/></svg></div>
+        <h3>Diagnostic Imaging</h3>
+        <p>Advanced diagnostic imaging services for musculoskeletal, vascular, and soft tissue structures with detailed reporting.</p>
+        <span class="service-tag">→ Learn more</span>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.25s">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+        <h3>Health Screening</h3>
+        <p>Preventive health screening packages combining ultrasound and diagnostic tests for early detection and peace of mind.</p>
+        <span class="service-tag">→ Learn more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <p class="section-label">Why Choose Us</p>
+      <h2 class="section-title" style="color:white">What Sets Us Apart</h2>
+      <p class="section-sub" style="margin:0 auto; color:rgba(255,255,255,0.75)">Over two decades of diagnostic excellence, trusted by thousands of patients across New Delhi.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <h3>Accurate Reports</h3>
+        <p>Precision diagnostics reviewed by experienced radiologists with detailed, clear, and timely reports.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.1s">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg></div>
+        <h3>Modern Equipment</h3>
+        <p>Latest generation ultrasound machines with advanced imaging capabilities for superior diagnostic clarity.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.2s">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <h3>Expert Professionals</h3>
+        <p>Qualified and experienced radiologists and technicians dedicated to providing the highest standard of care.</p>
+      </div>
+      <div class="why-card reveal" style="transition-delay:0.3s">
+        <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+        <h3>Patient-Focused Care</h3>
+        <p>Compassionate approach ensuring every patient feels comfortable, respected, and informed throughout their visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT JOURNEY -->
+<section id="journey">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; max-width:560px; margin:0 auto 0;">
+      <p class="section-label">Patient Experience</p>
+      <h2 class="section-title">Your Care Journey</h2>
+      <p class="section-sub" style="margin:0 auto;">Simple, smooth, and stress-free from the moment you reach out.</p>
+    </div>
+    <div class="journey-steps">
+      <div class="journey-step reveal">
+        <div class="journey-num">1</div>
+        <h4>Book Appointment</h4>
+        <p>Call or fill our<br>online form</p>
+      </div>
+      <div class="journey-step reveal" style="transition-delay:0.1s">
+        <div class="journey-num">2</div>
+        <h4>Visit Clinic</h4>
+        <p>Arrive at our<br>Raja Puri centre</p>
+      </div>
+      <div class="journey-step reveal" style="transition-delay:0.2s">
+        <div class="journey-num">3</div>
+        <h4>Diagnostic Scan</h4>
+        <p>Comfortable,<br>precise imaging</p>
+      </div>
+      <div class="journey-step reveal" style="transition-delay:0.3s">
+        <div class="journey-num">4</div>
+        <h4>Receive Report</h4>
+        <p>Detailed, same-day<br>diagnostic report</p>
+      </div>
+      <div class="journey-step reveal" style="transition-delay:0.4s">
+        <div class="journey-num">5</div>
+        <h4>Follow-Up</h4>
+        <p>Guidance and<br>consultation support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; max-width:520px; margin:0 auto 0;">
+      <p class="section-label">Patient Stories</p>
+      <h2 class="section-title">What Our Patients Say</h2>
+    </div>
+    <div class="testi-wrapper reveal">
+      <div class="testi-track">
+        <!-- Set 1 -->
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"The staff was incredibly professional and warm. The scan was thorough and my report was ready the same day. Highly recommended for anyone in New Delhi."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#0077B6,#00B4D8)">P</div>
+            <div class="testi-author-info"><strong>Priya Sharma</strong><span>Pregnancy Scan</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"Exceptional service. The doctor explained every detail of my abdominal ultrasound patiently. The clinic is very clean and well-maintained. Will definitely return."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">R</div>
+            <div class="testi-author-info"><strong>Rajesh Kumar</strong><span>Abdominal Scan</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"I was nervous about my first ultrasound but the team made me feel completely at ease. The equipment is modern and the results were very accurate per my doctor's feedback."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">A</div>
+            <div class="testi-author-info"><strong>Anjali Singh</strong><span>Pelvic Ultrasound</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"Visited for a complete health screening. The team was punctual and very efficient. Reports were detailed and I received them digitally. Outstanding experience."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)">M</div>
+            <div class="testi-author-info"><strong>Mohit Verma</strong><span>Health Screening</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"Been coming here for years. Consistently high quality service, accurate reports, and very friendly staff. Dr Singhal's lab is our family's first choice for all diagnostic needs."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#ec4899,#f472b6)">S</div>
+            <div class="testi-author-info"><strong>Sunita Gupta</strong><span>Regular Patient</span></div>
+          </div>
+        </div>
+        <!-- Set 2 (duplicate for seamless loop) -->
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"The staff was incredibly professional and warm. The scan was thorough and my report was ready the same day. Highly recommended for anyone in New Delhi."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#0077B6,#00B4D8)">P</div>
+            <div class="testi-author-info"><strong>Priya Sharma</strong><span>Pregnancy Scan</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"Exceptional service. The doctor explained every detail of my abdominal ultrasound patiently. The clinic is very clean and well-maintained. Will definitely return."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">R</div>
+            <div class="testi-author-info"><strong>Rajesh Kumar</strong><span>Abdominal Scan</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"I was nervous about my first ultrasound but the team made me feel completely at ease. The equipment is modern and the results were very accurate per my doctor's feedback."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">A</div>
+            <div class="testi-author-info"><strong>Anjali Singh</strong><span>Pelvic Ultrasound</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"Visited for a complete health screening. The team was punctual and very efficient. Reports were detailed and I received them digitally. Outstanding experience."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)">M</div>
+            <div class="testi-author-info"><strong>Mohit Verma</strong><span>Health Screening</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p>"Been coming here for years. Consistently high quality service, accurate reports, and very friendly staff. Dr Singhal's lab is our family's first choice for all diagnostic needs."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#ec4899,#f472b6)">S</div>
+            <div class="testi-author-info"><strong>Sunita Gupta</strong><span>Regular Patient</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-inner">
+    <div class="reveal" style="text-align:center; max-width:520px; margin:0 auto;">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Visit Our Centre</h2>
+      <p class="section-sub" style="margin:0 auto;">Conveniently located in Raja Puri, New Delhi — easily accessible from across the city.</p>
+    </div>
+    <div class="location-grid">
+      <div class="location-details reveal">
+        <div class="location-item">
+          <div class="location-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div><strong>Address</strong><p>Dr Singhal Ultrasound Lab<br>Raja Puri, New Delhi</p></div>
+        </div>
+        <div class="location-item">
+          <div class="location-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <div><strong>Phone</strong><p><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></p></div>
+        </div>
+        <div class="location-item">
+          <div class="location-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <div><strong>Timings</strong><p>Mon – Sat: 8:00 AM – 8:00 PM<br>Sunday: 9:00 AM – 2:00 PM</p></div>
+        </div>
+        <a class="btn-directions" href="https://maps.app.goo.gl/yKBz1DEvjDFFQRzJA" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Get Directions on Google Maps
+        </a>
+      </div>
+      <div class="location-map reveal" style="transition-delay:0.15s">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.6!2d77.058004!3d28.602519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1b92eaf8a001%3A0xd71e8a4e17bc2698!2sDr+Singhal+Ultrasound+Lab!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--grey); padding-top:100px; padding-bottom:100px;">
+  <div class="section-inner">
+    <div class="reveal" style="text-align:center; max-width:520px; margin:0 auto;">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Book an Appointment</h2>
+      <p class="section-sub" style="margin:0 auto;">Fill out the form below or reach us directly — we'll confirm your appointment shortly.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form reveal">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select a service</option>
+            <option>General Ultrasound</option>
+            <option>Pregnancy Scan</option>
+            <option>Abdominal Ultrasound</option>
+            <option>Pelvic Ultrasound</option>
+            <option>Diagnostic Imaging</option>
+            <option>Health Screening</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Any specific details or questions for us..."></textarea>
+        </div>
+        <button class="btn-submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h-2v-5H5v-2h5V5h2v5h5v2z"/></svg>
+          Book Appointment
+        </button>
+      </div>
+      <div class="contact-info reveal" style="transition-delay:0.15s">
+        <div class="contact-info-card">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <div class="contact-info-text"><strong>Phone</strong><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div class="contact-info-text"><strong>Address</strong><p>Raja Puri, New Delhi</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-info-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <div class="contact-info-text"><strong>Working Hours</strong><p>Mon–Sat: 8:00 AM – 8:00 PM</p><p>Sunday: 9:00 AM – 2:00 PM</p></div>
+        </div>
+        <a class="whatsapp-btn" href="https://wa.me/91XXXXXXXXXX" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="nav-logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="nav-logo-text">
+            <strong style="color:white">Dr Singhal Ultrasound Lab</strong>
+            <span>Diagnostic Centre · New Delhi</span>
+          </div>
+        </div>
+        <p>Trusted ultrasound and diagnostic services in New Delhi with a commitment to accuracy, patient care, and clinical excellence since 2005.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01M6.5 6.5h11a1 1 0 011 1v11a1 1 0 01-1 1h-11a1 1 0 01-1-1v-11a1 1 0 011-1z" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#journey">Patient Journey</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">General Ultrasound</a></li>
+          <li><a href="#services">Pregnancy Scans</a></li>
+          <li><a href="#services">Abdominal Scan</a></li>
+          <li><a href="#services">Pelvic Ultrasound</a></li>
+          <li><a href="#services">Health Screening</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Raja Puri, New Delhi</p>
+        <p style="margin-top:8px"><a href="tel:+91XXXXXXXXXX" style="color:rgba(255,255,255,0.6);text-decoration:none">+91 XXXXX XXXXX</a></p>
+        <p style="margin-top:8px">Mon–Sat: 8am – 8pm</p>
+        <p>Sunday: 9am – 2pm</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dr Singhal Ultrasound Lab. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // NAV scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Mobile menu toggle
+  function toggleMenu(btn) {
+    const links = document.querySelector('.nav-links');
+    const cta = document.querySelector('.nav-cta');
+    const open = links.style.display === 'flex';
+    if (open) {
+      links.style.display = '';
+      cta.style.display = '';
+      btn.style.transform = '';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:white;padding:20px 5%;gap:18px;box-shadow:0 8px 24px rgba(0,0,0,0.1);z-index:99;';
+      cta.style.display = 'none';
+      btn.style.transform = 'rotate(45deg)';
+    }
+  }
+
+  // Form submission
+  document.querySelector('.btn-submit').addEventListener('click', function() {
+    const inputs = document.querySelectorAll('.contact-form input, .contact-form select, .contact-form textarea');
+    const name = inputs[0].value.trim();
+    const phone = inputs[1].value.trim();
+    if (!name || !phone) {
+      alert('Please fill in your name and phone number.');
+      return;
+    }
+    this.textContent = '✓ Appointment Booked!';
+    this.style.background = '#10b981';
+    setTimeout(() => {
+      this.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h-2v-5H5v-2h5V5h2v5h5v2z"/></svg> Book Appointment';
+      this.style.background = '';
+      inputs.forEach(i => i.value = '');
+    }, 3000);
+  });
+
+  // Reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('[style*="animation"]').forEach(el => {
+      el.style.animation = 'none';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  }
+</script>
+</body>
+</html>
